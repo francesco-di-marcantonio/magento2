@@ -1,0 +1,15 @@
+#!/usr/bin/env php
+<?php
+
+$config = [
+    'MAGENTO_CLOUD_ROUTES' => base64_encode(json_encode(
+        [
+            'http://'.getenv('PROJECT_DOMAIN').'/' => [
+                'type'         => 'upstream',
+                'original_url' => 'http://{default}/'
+            ]
+        ]
+    )),
+];
+
+echo $config['MAGENTO_CLOUD_ROUTES'];

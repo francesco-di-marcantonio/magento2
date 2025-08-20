@@ -1,0 +1,64 @@
+FROM ubuntu:22.04
+MAINTAINER Francesco Oghabi <francesco@dimarcanton.io>
+ARG DEBIAN_FRONTEND=noninteractive
+
+## Common
+
+
+RUN apt update && apt install -y \
+	lsb-release  \ 
+	ca-certificates \ 
+	apt-transport-https \
+	software-properties-common \ 
+	gnupg2 \
+	curl
+
+## PHP
+
+RUN apt update && apt install -y --no-install-recommends php8.1
+
+RUN apt update && apt install -y \
+	php8.1-bcmath  \
+	php8.1-ctype  \
+	php8.1-fileinfo  \
+	php8.1-gd  \
+	php8.1-iconv  \
+	php8.1-intl  \
+	php8.1-mbstring \
+	php8.1-simplexml  \
+	php8.1-soap \
+	php8.1-mbstring \
+	php8.1-dom  \
+	php8.1-tokenizer \
+	php8.1-xmlwriter  \
+	php8.1-xsl \
+	php8.1-curl  \
+	php8.1-zip \
+	php8.1-mysql \
+	php8.1-soap  
+
+## Composer
+	
+COPY --from=composer:2.2 /usr/bin/composer /usr/local/bin/composer
+
+## Get Project File
+
+# Create Iride Folder
+RUN mkdir /home/iride
+
+## GET PROJCT FROM GITLAB
+## Magento2 Source code must be in a folder called "iride-website"
+## Folder Structure
+## ./
+## Dockerfile
+## iride-website/
+##	SourceCode
+COPY iride-website/ /home/iride/
+
+## Deploy Command
+
+WORKDIR /home/iride/iride/bin
+
+COPY docker/entrypoint.sh /home/iride/iride/bin/entrypoint.sh
+RUN chmod +x /home/iride/iride/bin/entrypoint.sh
+ENTRYPOINT ["/bin/sh", "-c", "/home/iride/iride/bin/entrypoint.sh"]

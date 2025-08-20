@@ -1,0 +1,5 @@
+[2025-08-20T15:50:15.840972+00:00] INFO: Magento 2 Community Edition, version 2.4.7.0-patch6  
+[2025-08-20T15:50:15.841085+00:00] NOTICE: Start of applying required patches  
+[2025-08-20T15:50:15.856395+00:00] INFO: Patch ACPT-1876 has been applied {"file":"/var/www/html/vendor/magento/magento-cloud-patches/patches/ACPT-1876__attribute_reader_should_use_factory_for_collection__2.4.7.patch"} 
+[2025-08-20T15:50:15.856455+00:00] NOTICE: End of applying required patches  
+[2025-08-20T15:50:15.859125+00:00] INFO: Hot-fixes were not found. Skipping  

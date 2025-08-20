@@ -1,0 +1,85 @@
+[2025-08-20T15:50:15.190489+00:00] INFO: Starting scenario(s): scenario/build/generate.xml (magento/ece-tools version: 2002.2.7, magento/magento2-base version: 2.4.7-p6)
+[2025-08-20T15:50:15.426931+00:00] DEBUG: Running step: pre-build
+[2025-08-20T15:50:15.433493+00:00] INFO: Verbosity level is -v
+[2025-08-20T15:50:15.433590+00:00] DEBUG: Flag .static_content_deploy has already been deleted.
+[2025-08-20T15:50:15.433616+00:00] INFO: Generated code exists from an old deployment - clearing it now.
+[2025-08-20T15:50:15.441574+00:00] DEBUG: Step "pre-build" finished
+[2025-08-20T15:50:15.441623+00:00] DEBUG: Running step: apply-patches
+[2025-08-20T15:50:15.441666+00:00] NOTICE: Applying patches
+[2025-08-20T15:50:15.442053+00:00] DEBUG: php ./vendor/bin/ece-patches apply --no-interaction
+[2025-08-20T15:50:15.868717+00:00] DEBUG: Patch ACPT-1876 has been applied
+Title: AttributeReader should use Factory for Collection
+File: ACPT-1876__attribute_reader_should_use_factory_for_collection__2.4.7.patch
+Affected components: magento/module-catalog-graph-ql
+
+Hot-fixes were not found. Skipping
+[2025-08-20T15:50:15.868773+00:00] NOTICE: End of applying patches
+[2025-08-20T15:50:15.868809+00:00] DEBUG: Step "apply-patches" finished
+[2025-08-20T15:50:15.868824+00:00] DEBUG: Running step: set-production-mode
+[2025-08-20T15:50:15.868834+00:00] INFO: Set Magento application mode to 'production'
+[2025-08-20T15:50:15.868955+00:00] DEBUG: Step "set-production-mode" finished
+[2025-08-20T15:50:15.868968+00:00] DEBUG: Running step: validate-configuration
+[2025-08-20T15:50:15.868983+00:00] NOTICE: Validating configuration
+[2025-08-20T15:50:15.979045+00:00] NOTICE: Fix configuration with given suggestions:
+[2025-08-20T15:50:15.979153+00:00] WARNING: [1008] File php.ini or op-exclude.txt does not exist
+Check if your cloud template contains latest php.ini and op-exclude.txt files
+[2025-08-20T15:50:15.985138+00:00] WARNING: [1005] When No stores/website/locales found in config.php, static content deployment does not run during the build phase and the following variables are ignored: SCD_STRATEGY
+[2025-08-20T15:50:15.985244+00:00] WARNING: [1006] The configured state is not ideal
+No stores/website/locales found in config.php
+  To speed up the deploy process do the following:
+  1. Using SSH, log in to your Magento Cloud account
+  2. Run "php ./vendor/bin/ece-tools config:dump"
+  3. Using SCP, copy the app/etc/config.php file to your local repository
+  4. Add, commit, and push your changes to the app/etc/config.php file
+
+Your application does not have the "post_deploy" hook enabled.
+  In order to minimize downtime, add the following to ".magento.app.yaml":
+  hooks:
+      post_deploy: |
+          php ./vendor/bin/ece-tools run scenario/post-deploy.xml
+[2025-08-20T15:50:15.985314+00:00] NOTICE: End of validation
+[2025-08-20T15:50:15.985343+00:00] DEBUG: Step "validate-configuration" finished
+[2025-08-20T15:50:15.985360+00:00] DEBUG: Running step: refresh-modules
+[2025-08-20T15:50:15.985373+00:00] NOTICE: Reconciling installed modules with shared config.
+[2025-08-20T15:50:15.986106+00:00] DEBUG: php ./bin/magento module:enable --all --ansi --no-interaction '-v'
+[2025-08-20T15:50:20.651867+00:00] DEBUG: [32mNo modules were changed.[39m
+[2025-08-20T15:50:20.652379+00:00] INFO: No modules were changed.
+[2025-08-20T15:50:20.652428+00:00] NOTICE: End of reconciling modules.
+[2025-08-20T15:50:20.652450+00:00] DEBUG: Step "refresh-modules" finished
+[2025-08-20T15:50:20.652464+00:00] DEBUG: Running step: copy-pub-static
+[2025-08-20T15:50:20.652557+00:00] INFO: File "front-static.php" was copied
+[2025-08-20T15:50:20.652580+00:00] DEBUG: Step "copy-pub-static" finished
+[2025-08-20T15:50:20.652590+00:00] DEBUG: Running step: set-report-dir-nesting-level
+[2025-08-20T15:50:20.652601+00:00] INFO: Configuring directory nesting level for saving error reports
+[2025-08-20T15:50:20.652838+00:00] NOTICE: The file /var/www/html/pub/errors/local.xml with the `config.report.dir_nesting_level` property: `1` was created.
+[2025-08-20T15:50:20.652865+00:00] DEBUG: Step "set-report-dir-nesting-level" finished
+[2025-08-20T15:50:20.652881+00:00] DEBUG: Running step: marshall-files
+[2025-08-20T15:50:20.653103+00:00] DEBUG: Step "marshall-files" finished
+[2025-08-20T15:50:20.653120+00:00] DEBUG: Running step: copy-sample-data
+[2025-08-20T15:50:20.653143+00:00] INFO: Sample data media was not found. Skipping.
+[2025-08-20T15:50:20.653163+00:00] DEBUG: Step "copy-sample-data" finished
+[2025-08-20T15:50:20.653173+00:00] DEBUG: Running step: enable-eventing
+[2025-08-20T15:50:20.653186+00:00] DEBUG: Step "enable-eventing" finished
+[2025-08-20T15:50:20.653194+00:00] DEBUG: Running step: enable-webhooks
+[2025-08-20T15:50:20.653204+00:00] DEBUG: Step "enable-webhooks" finished
+[2025-08-20T15:50:20.653213+00:00] DEBUG: Running step: compile-di
+[2025-08-20T15:50:20.653222+00:00] NOTICE: Running DI compilation
+[2025-08-20T15:50:20.653357+00:00] DEBUG: php ./bin/magento setup:di:compile --ansi --no-interaction '-v'
+[2025-08-20T15:50:49.614588+00:00] DEBUG: [32mCompilation was started.[39m
+
+[32mGenerated code and dependency injection configuration successfully.[39m
+[2025-08-20T15:50:49.614658+00:00] NOTICE: End of running DI compilation
+[2025-08-20T15:50:49.614694+00:00] DEBUG: Step "compile-di" finished
+[2025-08-20T15:50:49.614708+00:00] DEBUG: Running step: dump-autoload
+[2025-08-20T15:50:49.614843+00:00] DEBUG: composer dump-autoload -o --ansi --no-interaction
+[2025-08-20T15:50:55.404917+00:00] DEBUG: [32mGenerating optimized autoload files[39m
+[32mGenerated optimized autoload files containing 33072 classes[39m
+[2025-08-20T15:50:55.404984+00:00] DEBUG: Step "dump-autoload" finished
+[2025-08-20T15:50:55.405005+00:00] DEBUG: Running step: deploy-static-content
+[2025-08-20T15:50:55.405036+00:00] DEBUG: Flag .static_content_deploy has already been deleted.
+[2025-08-20T15:50:55.405341+00:00] NOTICE: Skipping static content deploy: No stores/website/locales found in config.php
+[2025-08-20T15:50:55.405376+00:00] DEBUG: Step "deploy-static-content" finished
+[2025-08-20T15:50:55.405387+00:00] DEBUG: Running step: run-baler
+[2025-08-20T15:50:55.405400+00:00] DEBUG: Baler JS bundling is disabled.
+[2025-08-20T15:50:55.405410+00:00] DEBUG: Step "run-baler" finished
+[2025-08-20T15:50:55.405420+00:00] INFO: Scenario(s) finished
