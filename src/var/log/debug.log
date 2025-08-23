@@ -19,3 +19,44 @@
 [2025-08-20T15:30:07.824005+00:00] main.INFO: {"feed":"stores","operation":"full reindex(legacy)","status":"start processing `1` items in `1` threads with `100` batch size","elapsed":"00:00:00 857 ms","pid":"1101","caller":"bin\/magento indexer:reindex"} [] []
 [2025-08-20T15:30:07.827511+00:00] main.INFO: {"feed":"stores","operation":"full reindex(legacy)","status":"Progress 1\/1, processed 1, synced 1","elapsed":"00:00:00 861 ms","pid":"1101","caller":"bin\/magento indexer:reindex"} [] []
 [2025-08-20T15:30:07.828393+00:00] main.INFO: {"feed":"stores","operation":"full reindex(legacy)","status":"Complete","elapsed":"00:00:00 862 ms","pid":"1101","caller":"bin\/magento indexer:reindex"} [] []
+[2025-08-22T16:37:40.199132+00:00] main.INFO: Broken reference: the 'catalog.compare.sidebar' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:37:40.200448+00:00] main.INFO: Broken reference: the 'sale.reorder.sidebar' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:37:40.200719+00:00] main.INFO: Broken reference: the 'wishlist_sidebar' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:37:40.200820+00:00] main.INFO: Broken reference: the 'paypal.partner.right.logo' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:37:40.200880+00:00] main.INFO: Broken reference: the 'bml.right.logo' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:37:40.200936+00:00] main.INFO: Broken reference: the 'sidebar.container.paylater' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:37:41.704765+00:00] main.ERROR: The "/var/www/html/var/tmp/alternative-source-css.lock" file can't be deleted.  [] []
+[2025-08-22T16:37:41.705171+00:00] main.CRITICAL: The "/var/www/html/var/tmp/alternative-source-css.lock" file can't be deleted.  [] []
+[2025-08-22T16:42:28.342472+00:00] main.INFO: Broken reference: the 'catalog.compare.sidebar' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:42:28.342680+00:00] main.INFO: Broken reference: the 'sale.reorder.sidebar' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:42:28.342812+00:00] main.INFO: Broken reference: the 'wishlist_sidebar' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:42:28.342889+00:00] main.INFO: Broken reference: the 'paypal.partner.right.logo' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:42:28.342946+00:00] main.INFO: Broken reference: the 'bml.right.logo' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:42:28.343006+00:00] main.INFO: Broken reference: the 'sidebar.container.paylater' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:43:59.911913+00:00] main.INFO: Broken reference: the 'catalog.compare.sidebar' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:43:59.912168+00:00] main.INFO: Broken reference: the 'sale.reorder.sidebar' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:43:59.912300+00:00] main.INFO: Broken reference: the 'wishlist_sidebar' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:43:59.912376+00:00] main.INFO: Broken reference: the 'paypal.partner.right.logo' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:43:59.912431+00:00] main.INFO: Broken reference: the 'bml.right.logo' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-22T16:43:59.912484+00:00] main.INFO: Broken reference: the 'sidebar.container.paylater' element cannot be added as child to 'sidebar.additional', because the latter doesn't exist [] []
+[2025-08-23T10:26:38.609556+00:00] main.ERROR: DomainException: Connection "default" is not defined in /var/www/html/vendor/magento/framework/App/ResourceConnection.php:161
+Stack trace:
+#0 /var/www/html/vendor/magento/framework/App/ResourceConnection.php(111): Magento\Framework\App\ResourceConnection->getConnectionByName('default')
+#1 /var/www/html/vendor/magento/framework/Model/ResourceModel/Db/AbstractDb.php(312): Magento\Framework\App\ResourceConnection->getConnection('default')
+#2 /var/www/html/vendor/magento/framework/Model/ResourceModel/Db/AbstractDb.php(330): Magento\Framework\Model\ResourceModel\Db\AbstractDb->getConnection()
+#3 /var/www/html/vendor/magento/module-deploy/Model/DeploymentConfig/Hash.php(129): Magento\Framework\Model\ResourceModel\Db\AbstractDb->load(Object(Magento\Framework\Flag), 'config_hash', 'flag_code')
+#4 /var/www/html/vendor/magento/module-deploy/Model/DeploymentConfig/Hash.php(113): Magento\Deploy\Model\DeploymentConfig\Hash->getFlagObject()
+#5 /var/www/html/vendor/magento/module-deploy/Model/DeploymentConfig/ChangeDetector.php(68): Magento\Deploy\Model\DeploymentConfig\Hash->get()
+#6 /var/www/html/vendor/magento/module-deploy/Console/Command/App/ConfigImport/Processor.php(114): Magento\Deploy\Model\DeploymentConfig\ChangeDetector->hasChanges()
+#7 /var/www/html/vendor/magento/module-deploy/Console/Command/App/ConfigImportCommand.php(108): Magento\Deploy\Console\Command\App\ConfigImport\Processor->execute(Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
+#8 /var/www/html/vendor/symfony/console/Command/Command.php(326): Magento\Deploy\Console\Command\App\ConfigImportCommand->execute(Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
+#9 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(58): Symfony\Component\Console\Command\Command->run(Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
+#10 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(138): Magento\Deploy\Console\Command\App\ConfigImportCommand\Interceptor->___callParent('run', Array)
+#11 /var/www/html/vendor/magento/framework/Interception/Interceptor.php(153): Magento\Deploy\Console\Command\App\ConfigImportCommand\Interceptor->Magento\Framework\Interception\{closure}(Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
+#12 /var/www/html/generated/code/Magento/Deploy/Console/Command/App/ConfigImportCommand/Interceptor.php(23): Magento\Deploy\Console\Command\App\ConfigImportCommand\Interceptor->___callPlugins('run', Array, Array)
+#13 /var/www/html/vendor/symfony/console/Application.php(1078): Magento\Deploy\Console\Command\App\ConfigImportCommand\Interceptor->run(Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
+#14 /var/www/html/vendor/symfony/console/Application.php(324): Symfony\Component\Console\Application->doRunCommand(Object(Magento\Deploy\Console\Command\App\ConfigImportCommand\Interceptor), Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
+#15 /var/www/html/vendor/magento/framework/Console/Cli.php(118): Symfony\Component\Console\Application->doRun(Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
+#16 /var/www/html/vendor/symfony/console/Application.php(175): Magento\Framework\Console\Cli->doRun(Object(Symfony\Component\Console\Input\ArgvInput), Object(Symfony\Component\Console\Output\ConsoleOutput))
+#17 /var/www/html/bin/magento(23): Symfony\Component\Console\Application->run()
+#18 {main} {"exception":"[object] (DomainException(code: 0): Connection \"default\" is not defined at /var/www/html/vendor/magento/framework/App/ResourceConnection.php:161)"} []

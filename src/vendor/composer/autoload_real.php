@@ -28,7 +28,7 @@ class ComposerAutoloaderInit12e8667fd4397519cf54cd9f398bcb09
         self::$loader = $loader = new \Composer\Autoload\ClassLoader(\dirname(\dirname(__FILE__)));
         spl_autoload_unregister(array('ComposerAutoloaderInit12e8667fd4397519cf54cd9f398bcb09', 'loadClassLoader'));
 
-        $useStaticLoader = PHP_VERSION_ID >= 70000 && !defined('HHVM_VERSION') && (!function_exists('zend_loader_file_encoded') || !zend_loader_file_encoded());
+        $useStaticLoader = PHP_VERSION_ID >= 50600 && !defined('HHVM_VERSION') && (!function_exists('zend_loader_file_encoded') || !zend_loader_file_encoded());
         if ($useStaticLoader) {
             require __DIR__ . '/autoload_static.php';
 
