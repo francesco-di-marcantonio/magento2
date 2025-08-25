@@ -20,6 +20,7 @@
     "require": {
         "magento/composer-dependency-version-audit-plugin": "~0.1",
         "magento/composer-root-update-plugin": "^2.0.4",
+        "magento/ece-tools": "^2002.2",
         "magento/product-community-edition": "2.4.7-p6",
         "phoenix-media/magento2-cloud-build": "^1.0"
     },
